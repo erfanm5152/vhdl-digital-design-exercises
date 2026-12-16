@@ -19,10 +19,10 @@ architecture tb of test_bench is
     for debouncer2:debounce use entity work.debounce(Behavioral2);
 begin
     process begin
-       wait for 10ns;
+       wait for 10 ns;
        clk <= not clk;
     end process;
-    button <= '1','0' after 260 ns,'1' after 261ns,'0'after 263 ns, '1' after 265ns,'0'after 268ns;
+    button <= '1','0' after 260 ns,'1' after 261 ns,'0'after 263 ns, '1' after 265 ns,'0'after 268 ns;
     debouncer1: debounce port map (clk => clk , button => button , debounced_button => debounced_button1);
     debouncer2: debounce port map (clk => clk , button => button , debounced_button => debounced_button2);
     

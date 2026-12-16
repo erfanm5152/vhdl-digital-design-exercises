@@ -25,6 +25,6 @@ begin
         wait for 20 ns; -- 25 MHz = T
     end process; 
     input <= (15=>'1',16 to 20 => '1', 5=>'1', 8=>'1' , 12 => '1', 31=>'1' ,others => '0');
-    Load <= '1','0' after 80ns;
+    Load <= '1','0' after 80 ns;
     p_TO_s: parallel_to_serial port map (Ref_CLK=>Ref_CLK,Load=>Load,input=>input,Reset=>Reset,CLK=>CLK,DATA=>DATA);
 end tb;
